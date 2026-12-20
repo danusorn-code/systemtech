@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทเรียนจำลอง: ระบบทางเทคโนโลยี ชั้น ม.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf3f9;
+      --text: #152238;
+      --muted: #5a6c85;
+      --border: #d8e2ee;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e0edff;
+      --input-c: #0284c7;
+      --input-bg: #e0f2fe;
+      --process-c: #7c3aed;
+      --process-bg: #ede9fe;
+      --output-c: #059669;
+      --output-bg: #d1fae5;
+      --feedback-c: #d97706;
+      --feedback-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0c1424;
+      --surface: #142036;
+      --surface-2: #1c2c48;
+      --text: #eef4fc;
+      --muted: #9eb0ca;
+      --border: #2a3d5e;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --input-c: #38bdf8;
+      --input-bg: rgba(14, 165, 233, 0.16);
+      --process-c: #a78bfa;
+      --process-bg: rgba(124, 58, 237, 0.18);
+      --output-c: #34d399;
+      --output-bg: rgba(16, 185, 129, 0.16);
+      --feedback-c: #fbbf24;
+      --feedback-bg: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    body.projector {
+      --font-scale: 1.16;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 95% 10%, rgba(124, 58, 237, 0.07), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.48rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    button:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-success {
+      background: var(--output-c);
+      color: #fff;
+      border-color: var(--output-c);
+    }
+    .btn-success:hover { filter: brightness(0.93); background: var(--output-c); }
+    .btn-warning {
+      background: var(--feedback-c);
+      color: #fff;
+      border-color: var(--feedback-c);
+    }
+    .btn-warning:hover { filter: brightness(0.93); background: var(--feedback-c); }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .btn-sm { padding: 0.34rem 0.68rem; font-size: 0.8rem; }
+    .btn-icon.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Progress bar inside topbar */
+    .progress-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #059669);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3.5rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-tab .tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-tab .tab-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .nav-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
+    }
+    .nav-tab.active .tab-num { color: var(--primary); }
+    .tab-badge {
+      display: inline-block;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      background: var(--output-bg);
+      color: var(--output-c);
+    }
+
+    /* Sections */
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #5b21b6 55%, #0f766e 100%);
+      color: #fff;
+      border: none;
+      padding: 1.6rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -70px;
+      top: -80px;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 0.7rem;
+    }
+    .hero h2 { margin: 0 0 0.45rem; font-size: 1.6rem; line-height: 1.3; }
+    .hero p { margin: 0; color: rgba(255, 255, 255, 0.9); max-width: 780px; font-size: 0.96rem; }
+    .hero-goals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .hero-goals span {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.72rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .section-head h2, .section-head h3 { margin: 0; font-weight: 800; }
+    .section-head p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+
+    /* Concept pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .chip {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Part buttons in System Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .svg-stage svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .status-banner {
+      width: 100%;
+      margin-top: 0.8rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1px solid transparent;
+    }
+    .status-ok { background: var(--output-bg); color: var(--output-c); border-color: color-mix(in srgb, var(--output-c) 35%, transparent); }
+    .status-warn { background: var(--feedback-bg); color: var(--feedback-c); border-color: color-mix(in srgb, var(--feedback-c) 35%, transparent); }
+    .status-bad { background: var(--danger-bg); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+
+    .part-toggle-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .part-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .part-item.removed {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .part-item strong { display: block; font-size: 0.95rem; }
+    .part-item small { color: var(--muted); font-size: 0.82rem; display: block; line-height: 1.4; }
+    .part-item.removed small { color: var(--danger); }
+
+    /* Mini Sort Game */
+    .sort-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.75rem;
+    }
+    .sort-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .sort-card .sc-title { font-weight: 700; font-size: 0.95rem; }
+    .sort-card .sc-icon { font-size: 1.55rem; }
+    .sort-card .sc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .sort-card.correct { border-color: var(--output-c); background: var(--output-bg); }
+    .sort-card.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .sort-feedback { font-size: 0.78rem; font-weight: 600; min-height: 1.2em; }
+
+    /* IPOF Legend Cards */
+    .ipof-box {
+      border-radius: 14px;
+      padding: 0.95rem;
+      border: 1.5px solid transparent;
+    }
+    .ipof-input { background: var(--input-bg); border-color: color-mix(in srgb, var(--input-c) 35%, transparent); }
+    .ipof-process { background: var(--process-bg); border-color: color-mix(in srgb, var(--process-c) 35%, transparent); }
+    .ipof-output { background: var(--output-bg); border-color: color-mix(in srgb, var(--output-c) 35%, transparent); }
+    .ipof-feedback { background: var(--feedback-bg); border-color: color-mix(in srgb, var(--feedback-c) 35%, transparent); }
+
+    .ipof-box .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ipof-input .tag { color: var(--input-c); }
+    .ipof-process .tag { color: var(--process-c); }
+    .ipof-output .tag { color: var(--output-c); }
+    .ipof-feedback .tag { color: var(--feedback-c); }
+    .ipof-box h4 { margin: 0.15rem 0 0.25rem; font-size: 1.02rem; }
+    .ipof-box p { margin: 0; font-size: 0.85rem; color: var(--text); }
+
+    /* Interactive IPOF Flow Diagram */
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.55rem;
+      align-items: center;
+      margin: 0.85rem 0;
+    }
+    .flow-node {
+      border-radius: 14px;
+      padding: 0.85rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .flow-node.ip-n { border-color: var(--input-c); }
+    .flow-node.pr-n { border-color: var(--process-c); }
+    .flow-node.ou-n { border-color: var(--output-c); }
+    .flow-node.fb-n { border-color: var(--feedback-c); grid-column: 1 / -1; margin-top: 0.2rem; }
+    .flow-node.glow {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2), var(--shadow);
+    }
+    .flow-node.ip-n.glow { background: var(--input-bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--input-c) 30%, transparent); }
+    .flow-node.pr-n.glow { background: var(--process-bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--process-c) 30%, transparent); }
+    .flow-node.ou-n.glow { background: var(--output-bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--output-c) 30%, transparent); }
+    .flow-node.fb-n.glow { background: var(--feedback-bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--feedback-c) 30%, transparent); }
+    .flow-node.disabled-fb { opacity: 0.55; border-style: dashed; border-color: var(--muted); }
+    .flow-node .fn-label { font-size: 0.75rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .flow-node .fn-body { font-size: 0.88rem; font-weight: 600; }
+    .flow-node .fn-live { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .flow-arrow { font-size: 1.45rem; font-weight: 800; color: var(--muted); text-align: center; }
+
+    /* Control panel */
+    .control-group {
+      margin-bottom: 0.85rem;
+    }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.68rem 0.85rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--feedback-c);
+      cursor: pointer;
+    }
+
+    /* Device Animations */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fan-blades { transform-origin: 120px 105px; }
+    .fan-running { animation: spin var(--fan-speed, 0.8s) linear infinite; }
+    @keyframes bubble {
+      0% { transform: translateY(0); opacity: 0.85; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+    .steam-line { animation: bubble 1.4s ease-in-out infinite; }
+    @keyframes swim {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(18px); }
+    }
+    .fish-swim { animation: swim 3.2s ease-in-out infinite; }
+
+    /* System Analysis Activity (Drag + Click) */
+    .pool-box {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .drag-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.82rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .drag-card:hover { border-color: var(--primary); }
+    .drag-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+    .drag-card.is-correct { border-color: var(--output-c); background: var(--output-bg); color: var(--text); }
+    .drag-card.is-wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--text); }
+
+    .drop-slots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .drop-slot {
+      border-radius: 14px;
+      padding: 0.85rem;
+      border: 2px dashed var(--border);
+      background: var(--surface);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .drop-slot.slot-input { border-color: color-mix(in srgb, var(--input-c) 55%, transparent); }
+    .drop-slot.slot-process { border-color: color-mix(in srgb, var(--process-c) 55%, transparent); }
+    .drop-slot.slot-output { border-color: color-mix(in srgb, var(--output-c) 55%, transparent); }
+    .drop-slot.slot-feedback { border-color: color-mix(in srgb, var(--feedback-c) 55%, transparent); }
+    .drop-slot.drag-over { transform: scale(1.01); background: var(--primary-soft); }
+    .drop-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .drop-slot-items { display: flex; flex-wrap: wrap; gap: 0.45rem; min-height: 36px; align-items: flex-start; }
+    .slot-hint { font-size: 0.78rem; color: var(--muted); }
+
+    /* Diagnostic accordion */
+    .diag-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-2);
+    }
+    .diag-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      list-style: none;
+    }
+    .diag-item summary::-webkit-details-marker { display: none; }
+    .diag-item p { margin: 0.5rem 0 0; font-size: 0.86rem; color: var(--text); }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.55rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .quiz-option.opt-correct {
+      background: var(--output-bg);
+      border-color: var(--output-c);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .quiz-option.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+    .quiz-explain {
+      margin-top: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Certificate / Summary */
+    .summary-cert {
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 1.4rem;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+    }
+    .form-inline {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .form-inline input {
+      width: 100%;
+      padding: 0.55rem 0.78rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .stat-tile .big { font-size: 1.55rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-tile .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    /* Step Footer Nav */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-layout { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .flow-diagram { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); line-height: 1; }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .drop-slots, .form-inline { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 1.32rem; }
+      .nav-tab { padding: 0.65rem 0.75rem; }
+      .nav-tab .tab-title { font-size: 0.86rem; }
+    }
+
+    @media print {
+      .topbar, .nav-tabs, .no-print, .step-footer { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .section { display: none !important; }
+      #sec-quiz { display: block !important; }
+      .card, .summary-cert { box-shadow: none !important; border: 1px solid #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚙️</div>
+        <div>
+          <h1>ระบบทางเทคโนโลยี (Technological Systems)</h1>
+          <p>บทเรียนจำลองเชิงโต้ตอบ • วิชาการออกแบบและเทคโนโลยี ชั้น ม.1</p>
+        </div>
+      </div>
+      <div class="toolbar-actions no-print">
+        <button id="btn-projector" class="btn-sm btn-icon" title="ขยายตัวอักษรสำหรับฉายโปรเจกเตอร์หน้าห้อง">🖥️ โหมดฉายจอ</button>
+        <button id="btn-theme" class="btn-sm btn-icon" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        <button id="btn-reset-all" class="btn-sm" title="ล้างข้อมูลเริ่มใหม่สำหรับห้องถัดไป">↺ เริ่มใหม่</button>
+      </div>
+    </div>
+    <div class="progress-strip no-print">
+      <span id="progress-label">ความคืบหน้าบทเรียน: 0%</span>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="progress-score">คะแนนสะสม: 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="card hero no-print">
+      <div class="hero-eyebrow">📘 สาระเทคโนโลยี (การออกแบบและเทคโนโลยี) • ม.1</div>
+      <h2>สำรวจ ทดลอง และวิเคราะห์ "ระบบทางเทคโนโลยี" ด้วยตนเอง</h2>
+      <p>เรียนรู้ตั้งแต่ความหมายของ "ระบบ" ส่วนประกอบของระบบทางเทคโนโลยี (Input → Process → Output → Feedback) ไปจนถึงการวิเคราะห์อุปกรณ์ในชีวิตประจำวันผ่านการจำลองที่ปรับค่าและกดทดลองได้จริง</p>
+      <div class="hero-goals">
+        <span>1️⃣ อธิบายความหมายของระบบได้</span>
+        <span>2️⃣ จำแนกองค์ประกอบ IPOF ได้</span>
+        <span>3️⃣ วิเคราะห์ระบบทางเทคโนโลยีใกล้ตัวได้</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs no-print" aria-label="หัวข้อบทเรียน">
+      <button class="nav-tab active" data-target="sec-system">
+        <span class="tab-num">บทที่ 1 <span id="badge-1" class="tab-badge" style="display:none">✓</span></span>
+        <span class="tab-title">ระบบคืออะไร?</span>
+      </button>
+      <button class="nav-tab" data-target="sec-ipof">
+        <span class="tab-num">บทที่ 2 <span id="badge-2" class="tab-badge" style="display:none">✓</span></span>
+        <span class="tab-title">ระบบทางเทคโนโลยี (IPOF)</span>
+      </button>
+      <button class="nav-tab" data-target="sec-analysis">
+        <span class="tab-num">บทที่ 3 <span id="badge-3" class="tab-badge" style="display:none">✓</span></span>
+        <span class="tab-title">วิเคราะห์ระบบทางเทคโนโลยี</span>
+      </button>
+      <button class="nav-tab" data-target="sec-quiz">
+        <span class="tab-num">บทที่ 4 <span id="badge-4" class="tab-badge" style="display:none">✓</span></span>
+        <span class="tab-title">แบบทดสอบ &amp; สรุปผล</span>
+      </button>
+    </nav>
+
+    <!-- ==================== SECTION 1: SYSTEM ==================== -->
+    <section id="sec-system" class="section active">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>บทที่ 1: ระบบ (System) คืออะไร?</h2>
+            <p>เข้าใจคำว่า "ระบบ" ผ่านการทดลองถอดส่วนประกอบออกทีละชิ้น</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.15rem;">
+          <div class="card-soft">
+            <h4 style="margin:0 0 0.35rem; color:var(--primary);">💡 ความหมายของ "ระบบ"</h4>
+            <p style="margin:0; font-size:0.92rem;">
+              <strong>ระบบ (System)</strong> คือ กลุ่มของส่วนประกอบต่าง ๆ ตั้งแต่ <strong>2 ส่วนขึ้นไป</strong> ที่ทำงาน<strong>ร่วมกันอย่างเป็นลำดับขั้นตอนและสัมพันธ์กัน</strong> เพื่อบรรลุวัตถุประสงค์เดียวกัน หากส่วนใดขาดหายหรือทำงานผิดพลาด ระบบทั้งหมดอาจทำงานไม่สมบูรณ์หรือหยุดทำงานได้
+            </p>
+          </div>
+          <div class="card-soft">
+            <h4 style="margin:0 0 0.35rem; color:var(--process-c);">🌿 ประเภทของระบบ</h4>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.92rem;">
+              <li><strong>ระบบที่เกิดขึ้นเองตามธรรมชาติ:</strong> เช่น ระบบย่อยอาหาร ระบบหายใจ ระบบนิเวศป่าไม้ ระบบสุริยะ</li>
+              <li><strong>ระบบที่มนุษย์สร้างขึ้น:</strong> เช่น ระบบไฟฟ้า ระบบขนส่งสาธารณะ จักรยาน หม้อหุงข้าว</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 0.45rem;">🧪 ห้องทดลองจำลอง: "ลองถอดส่วนประกอบออก แล้วดูว่าเกิดอะไรขึ้น!"</h3>
+        <p style="margin:0 0 0.75rem; color:var(--muted); font-size:0.9rem;">เลือกระบบด้านล่าง แล้วกดปุ่ม <strong>ถอดออก / ใส่กลับ</strong> ที่ชิ้นส่วนเพื่อสังเกตผลกระทบ</p>
+
+        <div class="pill-row" id="lab-system-tabs">
+          <button class="chip active" data-sys="bike">🚲 จักรยาน (มนุษย์สร้างขึ้น)</button>
+          <button class="chip" data-sys="body">🫀 ระบบร่างกาย (ธรรมชาติ)</button>
+          <button class="chip" data-sys="tank">🐠 ตู้ปลา (ระบบจำลอง)</button>
+        </div>
+
+        <div class="lab-layout">
+          <div class="svg-stage">
+            <div id="lab-svg-container" style="width:100%; display:flex; justify-content:center;"></div>
+            <div id="lab-status" class="status-banner status-ok">
+              <span>✅</span><span>ระบบทำงานร่วมกันได้สมบูรณ์!</span>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+              <strong id="lab-parts-title">ส่วนประกอบของจักรยาน</strong>
+              <button id="lab-restore-all" class="btn-sm">ใส่ครบทุกส่วน</button>
+            </div>
+            <div id="lab-parts-list" class="part-toggle-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Sort Game -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3>🎯 กิจกรรมเช็กความเข้าใจ: แยกประเภทของระบบ</h3>
+            <p>กดเลือกว่าระบบต่อไปนี้เป็น <strong>ระบบธรรมชาติ</strong> หรือ <strong>ระบบที่มนุษย์สร้างขึ้น</strong></p>
+          </div>
+          <span id="sort-score-pill" class="chip active" style="cursor:default;">คะแนน: 0 / 6</span>
+        </div>
+        <div id="sort-game-grid" class="sort-grid"></div>
+      </div>
+
+      <div class="step-footer">
+        <span style="color:var(--muted); font-size:0.86rem;">💡 สรุปจำง่าย: <strong>ระบบ = หลายส่วนทำงานร่วมกันเพื่อเป้าหมายเดียว</strong></span>
+        <button class="btn-primary" onclick="goSection('sec-ipof')">ไปบทที่ 2: ระบบทางเทคโนโลยี →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: IPOF ==================== -->
+    <section id="sec-ipof" class="section">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>บทที่ 2: ระบบทางเทคโนโลยี (Technological System)</h2>
+            <p>เข้าใจองค์ประกอบทั้ง 4 ส่วน: Input → Process → Output → Feedback</p>
+          </div>
+        </div>
+
+        <p style="margin:0 0 0.85rem; font-size:0.93rem;">
+          <strong>ระบบทางเทคโนโลยี</strong> คือ ระบบที่<strong>มนุษย์สร้างขึ้น</strong>เพื่อแก้ปัญหา สนองความต้องการ หรือเพิ่มความสามารถในการทำงาน โดยทั่วไปประกอบด้วยองค์ประกอบหลัก <strong>3 ส่วน</strong> และอาจมี<strong>ข้อมูลย้อนกลับ (Feedback)</strong> เพิ่มเข้ามาเพื่อช่วยให้ทำงานได้ดีขึ้นและควบคุมได้แม่นยำขึ้น
+        </p>
+
+        <div class="grid-4" style="margin-bottom: 1.25rem;">
+          <div class="ipof-box ipof-input">
+            <div class="tag">1. Input</div>
+            <h4>ตัวป้อน</h4>
+            <p>สิ่งที่ป้อนเข้าสู่ระบบ เช่น พลังงานไฟฟ้า วัตถุดิบ ข้อมูล คำสั่งกดปุ่ม</p>
+          </div>
+          <div class="ipof-box ipof-process">
+            <div class="tag">2. Process</div>
+            <h4>กระบวนการ</h4>
+            <p>กิจกรรมหรือขั้นตอนการทำงานที่เปลี่ยนตัวป้อนให้เป็นผลผลิต เช่น หมุนใบพัด ต้มน้ำ กรองสิ่งสกปรก</p>
+          </div>
+          <div class="ipof-box ipof-output">
+            <div class="tag">3. Output</div>
+            <h4>ผลผลิต</h4>
+            <p>ผลลัพธ์ที่ได้จากการทำงานของระบบตามวัตถุประสงค์ เช่น ลมเย็น ข้าวสุก น้ำสะอาด</p>
+          </div>
+          <div class="ipof-box ipof-feedback">
+            <div class="tag">4. Feedback (มี/ไม่มีก็ได้)</div>
+            <h4>ข้อมูลย้อนกลับ</h4>
+            <p>ข้อมูลที่ใช้ควบคุมหรือปรับปรุงการทำงานของระบบ เช่น เซ็นเซอร์อุณหภูมิตัดไฟอัตโนมัติ</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 0.45rem;">🎛️ ห้องจำลองการทำงานของอุปกรณ์ใกล้ตัว</h3>
+        <p style="margin:0 0 0.75rem; color:var(--muted); font-size:0.9rem;">เลือกอุปกรณ์ ปรับค่าตัวป้อน (Input) และกด <strong>"จำลองทีละขั้น"</strong> หรือลอง <strong>ปิด Feedback</strong> เพื่อดูผลที่เกิดขึ้น!</p>
+
+        <div class="pill-row" id="sim-device-tabs">
+          <button class="chip active" data-dev="fan">🌀 พัดลมไฟฟ้า (ไม่มี Feedback)</button>
+          <button class="chip" data-dev="rice">🍚 หม้อหุงข้าวไฟฟ้า (มี Feedback)</button>
+          <button class="chip" data-dev="ac">❄️ เครื่องปรับอากาศ (มี Feedback)</button>
+          <button class="chip" data-dev="kettle">🫖 กาต้มน้ำไฟฟ้า (มี Feedback)</button>
+        </div>
+
+        <div class="lab-layout">
+          <div class="svg-stage">
+            <div id="sim-svg-container" style="width:100%; display:flex; justify-content:center;"></div>
+            <div id="sim-status-banner" class="status-banner status-ok"></div>
+          </div>
+
+          <div class="card-soft">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; flex-wrap:wrap; gap:0.5rem;">
+              <h4 id="sim-device-title" style="margin:0;">พัดลมไฟฟ้า</h4>
+              <span id="sim-fb-tag" class="chip" style="padding:0.2rem 0.6rem; font-size:0.75rem; cursor:default;"></span>
+            </div>
+            <p id="sim-device-goal" style="margin:0 0 0.9rem; font-size:0.86rem; color:var(--muted);"></p>
+
+            <div id="sim-controls"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.9rem;">
+              <button id="btn-sim-step" class="btn-primary">▶ จำลองการทำงานทีละขั้น</button>
+              <button id="btn-sim-reset">รีเซ็ตค่า</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live IPOF Flow Diagram -->
+        <div style="margin-top:1.15rem;">
+          <div style="font-size:0.85rem; color:var(--muted); margin-bottom:0.3rem;">แผนภาพการทำงานแบบเรียลไทม์:</div>
+          <div class="flow-diagram">
+            <div id="fn-input" class="flow-node ip-n">
+              <div class="fn-label" style="color:var(--input-c);">📥 ตัวป้อน (Input)</div>
+              <div id="fn-input-body" class="fn-body"></div>
+              <div id="fn-input-live" class="fn-live"></div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div id="fn-process" class="flow-node pr-n">
+              <div class="fn-label" style="color:var(--process-c);">⚙️ กระบวนการ (Process)</div>
+              <div id="fn-process-body" class="fn-body"></div>
+              <div id="fn-process-live" class="fn-live"></div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div id="fn-output" class="flow-node ou-n">
+              <div class="fn-label" style="color:var(--output-c);">📤 ผลผลิต (Output)</div>
+              <div id="fn-output-body" class="fn-body"></div>
+              <div id="fn-output-live" class="fn-live"></div>
+            </div>
+            <div id="fn-feedback" class="flow-node fb-n">
+              <div class="fn-label" style="color:var(--feedback-c);">🔁 ข้อมูลย้อนกลับ (Feedback)</div>
+              <div id="fn-feedback-body" class="fn-body"></div>
+              <div id="fn-feedback-live" class="fn-live"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button onclick="goSection('sec-system')">← กลับบทที่ 1</button>
+        <button class="btn-primary" onclick="goSection('sec-analysis')">ไปบทที่ 3: วิเคราะห์ระบบ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: ANALYSIS ==================== -->
+    <section id="sec-analysis" class="section">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>บทที่ 3: การวิเคราะห์ระบบทางเทคโนโลยี</h2>
+            <p>ฝึกแยกองค์ประกอบและวิเคราะห์ความสัมพันธ์ของระบบจริงทั้ง 4 สถานการณ์</p>
+          </div>
+          <span id="analysis-done-pill" class="chip active" style="cursor:default;">ผ่านแล้ว: 0 / 4 สถานการณ์</span>
+        </div>
+
+        <!-- 3 Steps Framework -->
+        <div class="grid-3" style="margin-bottom: 1.2rem;">
+          <div class="card-soft">
+            <strong style="color:var(--primary);">ขั้นที่ 1: ระบุวัตถุประสงค์</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.86rem;">เทคโนโลยีนี้สร้างขึ้นมาเพื่อแก้ปัญหาอะไร หรือช่วยให้ชีวิตสะดวกขึ้นอย่างไร</p>
+          </div>
+          <div class="card-soft">
+            <strong style="color:var(--process-c);">ขั้นที่ 2: แยกองค์ประกอบ IPOF</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.86rem;">หาตัวป้อน (Input) กระบวนการ (Process) ผลผลิต (Output) และดูว่ามีข้อมูลย้อนกลับ (Feedback) หรือไม่</p>
+          </div>
+          <div class="card-soft">
+            <strong style="color:var(--feedback-c);">ขั้นที่ 3: วิเคราะห์ความสัมพันธ์/ผลกระทบ</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.86rem;">ถ้าองค์ประกอบใดเสียจะเกิดอะไรขึ้น และระบบนี้มีผลดี-ผลเสียอย่างไร</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 0.45rem;">🧩 ภารกิจนักวิเคราะห์ระบบ</h3>
+        <p style="margin:0 0 0.7rem; color:var(--muted); font-size:0.88rem;">
+          <strong>วิธีเล่น:</strong> ลากการ์ดไปวางในกล่องให้ถูกต้อง <em>หรือ</em> <strong>แตะ/คลิกการ์ด → แล้วคลิกกล่องปลายทาง</strong> (เหมาะกับมือถือ/แท็บเล็ต) — คลิกการ์ดในกล่องเพื่อนำกลับได้
+        </p>
+
+        <div class="pill-row" id="analysis-tabs"></div>
+
+        <div class="card-soft" style="margin-bottom:0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h4 id="an-title" style="margin:0 0 0.2rem; font-size:1.1rem;"></h4>
+              <p id="an-goal" style="margin:0; font-size:0.9rem; color:var(--muted);"></p>
+            </div>
+            <span id="an-status-chip" class="chip" style="cursor:default; font-size:0.8rem;">ยังไม่ตรวจ</span>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem; font-weight:700; margin-bottom:0.4rem;">คลังการ์ด (เลือกหรือลากไปใส่กล่องด้านล่าง):</div>
+        <div id="an-pool" class="pool-box" data-slot="pool"></div>
+
+        <div class="drop-slots">
+          <div class="drop-slot slot-input" data-slot="input">
+            <div class="drop-slot-head" style="color:var(--input-c);"><span>📥 ตัวป้อน (Input)</span><span class="slot-hint">คลิกเพื่อวาง</span></div>
+            <div class="drop-slot-items" id="slot-input-items"></div>
+          </div>
+          <div class="drop-slot slot-process" data-slot="process">
+            <div class="drop-slot-head" style="color:var(--process-c);"><span>⚙️ กระบวนการ (Process)</span><span class="slot-hint">คลิกเพื่อวาง</span></div>
+            <div class="drop-slot-items" id="slot-process-items"></div>
+          </div>
+          <div class="drop-slot slot-output" data-slot="output">
+            <div class="drop-slot-head" style="color:var(--output-c);"><span>📤 ผลผลิต (Output)</span><span class="slot-hint">คลิกเพื่อวาง</span></div>
+            <div class="drop-slot-items" id="slot-output-items"></div>
+          </div>
+          <div class="drop-slot slot-feedback" data-slot="feedback">
+            <div class="drop-slot-head" style="color:var(--feedback-c);"><span>🔁 ข้อมูลย้อนกลับ (Feedback)</span><span class="slot-hint">คลิกเพื่อวาง</span></div>
+            <div class="drop-slot-items" id="slot-feedback-items"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:1rem;">
+          <button id="btn-an-check" class="btn-primary">✔ ตรวจคำตอบ</button>
+          <button id="btn-an-solution">👁️ ดูเฉลย</button>
+          <button id="btn-an-shuffle">🔀 สลับการ์ดใหม่</button>
+        </div>
+
+        <div id="an-feedback-box" style="margin-top:0.85rem;"></div>
+
+        <!-- Step 3: Diagnostic Questions -->
+        <div style="margin-top:1.25rem;">
+          <h4 style="margin:0 0 0.55rem;">🔍 ขั้นที่ 3: ชวนคิดวิเคราะห์ความผิดพลาด &amp; ผลกระทบของเทคโนโลยีนี้</h4>
+          <div id="an-diag-list" class="grid-2"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button onclick="goSection('sec-ipof')">← กลับบทที่ 2</button>
+        <button class="btn-primary" onclick="goSection('sec-quiz')">ไปบทที่ 4: แบบทดสอบ &amp; สรุปผล →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: QUIZ & SUMMARY ==================== -->
+    <section id="sec-quiz" class="section">
+      <div class="card no-print">
+        <div class="section-head">
+          <div>
+            <h2>บทที่ 4: แบบทดสอบวัดความเข้าใจ (8 ข้อ)</h2>
+            <p>เลือกคำตอบที่ถูกต้องที่สุด ระบบจะแสดงคำอธิบายทันทีหลังตอบแต่ละข้อ</p>
+          </div>
+          <span id="quiz-score-pill" class="chip active" style="cursor:default;">ตอบแล้ว: 0 / 8</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.75rem;">
+          <button id="btn-quiz-retry" class="btn-warning">↺ ทำแบบทดสอบใหม่อีกครั้ง</button>
+        </div>
+      </div>
+
+      <!-- Summary Certificate -->
+      <div class="card summary-cert" id="summary-cert">
+        <div class="section-head">
+          <div>
+            <h2 style="color:var(--primary);">🏆 ใบสรุปผลการเรียนรู้: ระบบทางเทคโนโลยี ม.1</h2>
+            <p>กรอกชื่อ-ชั้น-เลขที่ แล้วกดพิมพ์หรือบันทึกเป็น PDF เพื่อส่งคุณครูได้เลย</p>
+          </div>
+          <button class="btn-primary no-print" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+        </div>
+
+        <div class="form-inline">
+          <input id="student-name" type="text" placeholder="ชื่อ-นามสกุลนักเรียน" />
+          <input id="student-room" type="text" placeholder="ชั้น เช่น ม.1/1" />
+          <input id="student-no" type="text" placeholder="เลขที่" />
+        </div>
+
+        <div class="grid-4" style="margin-bottom:0.9rem;">
+          <div class="stat-tile">
+            <div class="big" id="sum-sort">0/6</div>
+            <div class="lbl">แยกประเภทระบบ (บทที่ 1)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="big" id="sum-sim">0/4</div>
+            <div class="lbl">ทดลองอุปกรณ์ IPOF (บทที่ 2)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="big" id="sum-an">0/4</div>
+            <div class="lbl">ภารกิจวิเคราะห์ระบบ (บทที่ 3)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="big" id="sum-quiz">0/8</div>
+            <div class="lbl">แบบทดสอบท้ายบท (บทที่ 4)</div>
+          </div>
+        </div>
+
+        <div id="sum-message" class="status-banner status-ok"></div>
+      </div>
+
+      <div class="step-footer no-print">
+        <button onclick="goSection('sec-analysis')">← กลับบทที่ 3</button>
+        <button class="btn-success" onclick="goSection('sec-system')">กลับไปทบทวนบทที่ 1</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ===================== GLOBAL STATE ===================== */
+    const STORAGE_KEY = 'tech_system_m1_state_v1';
+
+    const defaultState = {
+      activeSection: 'sec-system',
+      dark: false,
+      projector: false,
+      student: { name: '', room: '', no: '' },
+      labExplored: false,
+      sortAnswers: {},       // itemId -> 'natural' | 'human'
+      devicesTried: [],      // ['fan', ...]
+      analysisSolved: {},    // scenarioId -> true
+      quizAnswers: {},       // qIdx -> choiceIdx
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateProgressUI();
+    }
+
+    function goSection(id) {
+      state.activeSection = id;
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    /* ===================== THEME & PROJECTOR ===================== */
+    function applyPreferences() {
+      document.body.classList.toggle('dark', !!state.dark);
+      document.body.classList.toggle('projector', !!state.projector);
+      const themeBtn = document.getElementById('btn-theme');
+      themeBtn.textContent = state.dark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+      themeBtn.classList.toggle('active', !!state.dark);
+      document.getElementById('btn-projector').classList.toggle('active', !!state.projector);
+    }
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      applyPreferences();
+      saveState();
+    });
+
+    document.getElementById('btn-projector').addEventListener('click', () => {
+      state.projector = !state.projector;
+      applyPreferences();
+      saveState();
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('ต้องการล้างความคืบหน้าและคะแนนทั้งหมดเพื่อเริ่มเรียนใหม่หรือไม่?')) return;
+      state = structuredClone(defaultState);
+      saveState();
+      location.reload();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => goSection(btn.dataset.target));
+    });
+
+    /* ===================== SECTION 1: SYSTEM LAB ===================== */
+    const LAB_SYSTEMS = {
+      bike: {
+        title: 'ส่วนประกอบของจักรยาน',
+        parts: [
+          { id: 'wheels', name: 'ล้อหน้า-หลัง', role: 'ทำให้เคลื่อนที่บนพื้นได้', fail: 'ไม่มีล้อรองรับและกลิ้งไปข้างหน้า จักรยานเคลื่อนที่ไม่ได้!' },
+          { id: 'chain', name: 'โซ่จักรยาน', role: 'ส่งแรงจากบันไดถีบไปยังล้อหลัง', fail: 'ปั่นบันไดได้แต่แรงไม่ส่งไปที่ล้อหลัง รถไม่ขยับ!' },
+          { id: 'pedal', name: 'บันไดถีบและจานปั่น', role: 'รับแรงปั่นจากเท้าผู้ขับขี่', fail: 'ไม่มีที่ส่งแรงปั่น จักรยานไม่เกิดการเคลื่อนที่!' },
+          { id: 'handle', name: 'แฮนด์บังคับทิศทาง', role: 'ควบคุมทิศทางการเลี้ยวและทรงตัว', fail: 'ไม่สามารถควบคุมทิศทางได้ เสี่ยงเกิดอุบัติเหตุ!' },
+        ],
+        renderSvg(removed) {
+          const has = id => !removed.has(id);
+          return `
+            <svg viewBox="0 0 380 220" aria-label="แผนภาพจักรยาน">
+              <line x1="20" y1="190" x2="360" y2="190" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+              <!-- Frame -->
+              <g stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <line x1="100" y1="145" x2="185" y2="145"/>
+                <line x1="100" y1="145" x2="150" y2="85"/>
+                <line x1="150" y1="85" x2="185" y2="145"/>
+                <line x1="150" y1="85" x2="258" y2="85"/>
+                <line x1="185" y1="145" x2="258" y2="85"/>
+                <line x1="258" y1="85" x2="280" y2="145"/>
+              </g>
+              <!-- Seat -->
+              <line x1="144" y1="70" x2="152" y2="85" stroke="#475569" stroke-width="6"/>
+              <path d="M128 70 Q146 62 162 72" stroke="#1e293b" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <!-- Wheels -->
+              <g opacity="${has('wheels') ? 1 : 0.14}">
+                <circle cx="100" cy="145" r="42" fill="none" stroke="#0f172a" stroke-width="7"/>
+                <circle cx="100" cy="145" r="8" fill="#64748b"/>
+                <circle cx="280" cy="145" r="42" fill="none" stroke="#0f172a" stroke-width="7"/>
+                <circle cx="280" cy="145" r="8" fill="#64748b"/>
+                ${has('wheels') ? '' : '<text x="190" y="176" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="14">ไม่มีล้อ!</text>'}
+              </g>
+              <!-- Chain -->
+              <g opacity="${has('chain') ? 1 : 0.12}">
+                <line x1="100" y1="138" x2="185" y2="132" stroke="#d97706" stroke-width="4" stroke-dasharray="6 4"/>
+                <line x1="100" y1="152" x2="185" y2="158" stroke="#d97706" stroke-width="4" stroke-dasharray="6 4"/>
+              </g>
+              <!-- Pedal -->
+              <g opacity="${has('pedal') ? 1 : 0.12}">
+                <circle cx="185" cy="145" r="14" fill="#e2e8f0" stroke="#7c3aed" stroke-width="4"/>
+                <line x1="185" y1="145" x2="205" y2="165" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+                <line x1="195" y1="165" x2="216" y2="165" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <!-- Handle -->
+              <g opacity="${has('handle') ? 1 : 0.12}">
+                <line x1="258" y1="85" x2="250" y2="55" stroke="#475569" stroke-width="6"/>
+                <path d="M235 55 L268 55 Q278 55 276 66" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      body: {
+        title: 'ส่วนประกอบของระบบร่างกาย (ตัวอย่าง)',
+        parts: [
+          { id: 'brain', name: 'สมอง', role: 'สั่งการและประมวลผลการทำงานทั่วร่างกาย', fail: 'ร่างกายขาดศูนย์สั่งการ ไม่สามารถรับรู้หรือควบคุมอวัยวะได้!' },
+          { id: 'heart', name: 'หัวใจ', role: 'สูบฉีดเลือดนำออกซิเจนและสารอาหารไปเลี้ยงส่วนต่าง ๆ', fail: 'เลือดไม่ไหลเวียน อวัยวะต่าง ๆ ขาดออกซิเจนและหยุดทำงาน!' },
+          { id: 'lungs', name: 'ปอด', role: 'แลกเปลี่ยนแก๊สออกซิเจนและคาร์บอนไดออกไซด์', fail: 'ร่างกายไม่ได้รับออกซิเจน หัวใจและสมองจะทำงานต่อไม่ได้!' },
+          { id: 'vessels', name: 'หลอดเลือด', role: 'เป็นเส้นทางลำเลียงเลือดไปทั่วร่างกาย', fail: 'แม้หัวใจเต้น แต่เลือดไม่สามารถไปถึงอวัยวะต่าง ๆ ได้!' },
+        ],
+        renderSvg(removed) {
+          const has = id => !removed.has(id);
+          return `
+            <svg viewBox="0 0 360 220" aria-label="แผนภาพระบบร่างกาย">
+              <!-- Body silhouette -->
+              <circle cx="180" cy="48" r="26" fill="var(--surface)" stroke="#64748b" stroke-width="3"/>
+              <path d="M135 84 Q180 72 225 84 L235 190 Q180 202 125 190 Z" fill="var(--surface)" stroke="#64748b" stroke-width="3"/>
+              <!-- Vessels -->
+              <g opacity="${has('vessels') ? 1 : 0.12}" stroke="#ef4444" stroke-width="4" fill="none" stroke-linecap="round">
+                <path d="M180 65 L180 120 L150 175"/>
+                <path d="M180 120 L210 175"/>
+                <path d="M180 96 L142 125"/>
+                <path d="M180 96 L218 125"/>
+              </g>
+              <!-- Brain -->
+              <g opacity="${has('brain') ? 1 : 0.14}">
+                <ellipse cx="180" cy="44" rx="16" ry="12" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/>
+                <text x="180" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">สมอง</text>
+              </g>
+              <!-- Lungs -->
+              <g opacity="${has('lungs') ? 1 : 0.14}">
+                <ellipse cx="160" cy="116" rx="14" ry="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                <ellipse cx="200" cy="116" rx="14" ry="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                <text x="106" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ปอด</text>
+              </g>
+              <!-- Heart -->
+              <g opacity="${has('heart') ? 1 : 0.14}">
+                <path d="M180 128 C170 118 164 106 174 102 C178 100 180 105 180 105 C180 105 182 100 186 102 C196 106 190 118 180 128 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+                <text x="256" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">หัวใจ</text>
+              </g>
+              <text x="180" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="${has('vessels') ? 'var(--text)' : '#dc2626'}">${has('vessels') ? 'หลอดเลือดเชื่อมทุกอวัยวะ' : 'ขาดหลอดเลือด!'}</text>
+            </svg>
+          `;
+        }
+      },
+      tank: {
+        title: 'ส่วนประกอบของตู้ปลา',
+        parts: [
+          { id: 'water', name: 'น้ำสะอาด', role: 'เป็นที่อยู่อาศัยของปลาและพืชน้ำ', fail: 'ไม่มีน้ำ ปลาและพืชน้ำไม่สามารถดำรงชีวิตอยู่ได้!' },
+          { id: 'pump', name: 'ปั๊มออกซิเจน', role: 'เติมอากาศออกซิเจนละลายลงในน้ำ', fail: 'ออกซิเจนในน้ำค่อย ๆ ลดลง ปลาขาดอากาศและอ่อนแอ!' },
+          { id: 'plant', name: 'พืชน้ำ', role: 'ช่วยดูดซับของเสียและเพิ่มออกซิเจนเมื่อโดนแสง', fail: 'น้ำขุ่นเสียเร็วขึ้น สมดุลระบบนิเวศในตู้ลดลง!' },
+          { id: 'fish', name: 'ปลา', role: 'เป็นสิ่งมีชีวิตหลักของระบบตู้ปลา', fail: 'ไม่มีปลา ตู้ปลาไม่บรรลุวัตถุประสงค์ในการเลี้ยงปลา!' },
+        ],
+        renderSvg(removed) {
+          const has = id => !removed.has(id);
+          return `
+            <svg viewBox="0 0 360 220" aria-label="แผนภาพตู้ปลา">
+              <rect x="48" y="34" width="264" height="156" rx="10" fill="var(--surface)" stroke="#475569" stroke-width="4"/>
+              <!-- Water -->
+              <rect x="52" y="58" width="256" height="128" rx="4" fill="${has('water') ? '#38bdf8' : 'transparent'}" fill-opacity="${has('water') ? '0.32' : '0'}"/>
+              <!-- Gravel -->
+              <path d="M52 174 Q120 164 180 174 T308 174 L308 186 L52 186 Z" fill="#d6b48c"/>
+              <!-- Plants -->
+              <g opacity="${has('plant') ? 1 : 0.1}">
+                <path d="M90 174 Q80 140 92 108 Q104 140 96 174 Z" fill="#16a34a"/>
+                <path d="M114 174 Q128 144 114 116 Q102 144 110 174 Z" fill="#22c55e"/>
+              </g>
+              <!-- Pump & bubbles -->
+              <g opacity="${has('pump') ? 1 : 0.12}">
+                <rect x="272" y="72" width="22" height="58" rx="4" fill="#475569"/>
+                ${has('pump') && has('water') ? `
+                  <circle class="steam-line" cx="278" cy="110" r="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+                  <circle class="steam-line" style="animation-delay:.5s" cx="268" cy="100" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+                  <circle class="steam-line" style="animation-delay:1s" cx="282" cy="92" r="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+                ` : ''}
+              </g>
+              <!-- Fish -->
+              <g opacity="${has('fish') ? 1 : 0.1}" class="${has('fish') && has('water') && has('pump') ? 'fish-swim' : ''}">
+                <ellipse cx="176" cy="118" rx="22" ry="12" fill="#f97316"/>
+                <polygon points="154,118 140,108 140,128" fill="#ea580c"/>
+                <circle cx="188" cy="115" r="2.5" fill="#0f172a"/>
+              </g>
+              <text x="180" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">ระบบจำลอง: สิ่งมีชีวิตและอุปกรณ์ทำงานสัมพันธ์กัน</text>
+            </svg>
+          `;
+        }
+      }
+    };
+
+    let currentLabSys = 'bike';
+    let removedParts = new Set();
+
+    function renderSystemLab() {
+      const sys = LAB_SYSTEMS[currentLabSys];
+      document.getElementById('lab-parts-title').textContent = sys.title;
+      document.getElementById('lab-svg-container').innerHTML = sys.renderSvg(removedParts);
+
+      const listEl = document.getElementById('lab-parts-list');
+      listEl.innerHTML = '';
+      sys.parts.forEach(p => {
+        const isRemoved = removedParts.has(p.id);
+        const div = document.createElement('div');
+        div.className = 'part-item' + (isRemoved ? ' removed' : '');
+        div.innerHTML = `
+          <div>
+            <strong>${isRemoved ? '❌ ' : '✅ '}${p.name}</strong>
+            <small>${isRemoved ? p.fail : 'หน้าที่: ' + p.role}</small>
+          </div>
+          <button class="btn-sm ${isRemoved ? 'btn-success' : 'btn-danger'}">${isRemoved ? 'ใส่กลับ' : 'ถอดออก'}</button>
+        `;
+        div.querySelector('button').addEventListener('click', () => {
+          if (removedParts.has(p.id)) removedParts.delete(p.id);
+          else { removedParts.add(p.id); state.labExplored = true; saveState(); }
+          renderSystemLab();
+        });
+        listEl.appendChild(div);
+      });
+
+      const banner = document.getElementById('lab-status');
+      if (removedParts.size === 0) {
+        banner.className = 'status-banner status-ok';
+        banner.innerHTML = '<span>✅</span><span>ส่วนประกอบครบทุกชิ้น — ระบบทำงานสัมพันธ์กันได้อย่างสมบูรณ์!</span>';
+      } else if (removedParts.size === 1) {
+        const p = sys.parts.find(x => removedParts.has(x.id));
+        banner.className = 'status-banner status-warn';
+        banner.innerHTML = `<span>⚠️</span><span>ขาด <strong>${p.name}</strong> — ระบบทำงานบกพร่อง: ${p.fail}</span>`;
+      } else {
+        banner.className = 'status-banner status-bad';
+        banner.innerHTML = `<span>🛑</span><span>ขาดส่วนประกอบไป ${removedParts.size} ส่วน — ระบบไม่สามารถทำงานตามวัตถุประสงค์ได้เลย!</span>`;
+      }
+    }
+
+    document.querySelectorAll('#lab-system-tabs .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#lab-system-tabs .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLabSys = btn.dataset.sys;
+        removedParts = new Set();
+        renderSystemLab();
+      });
+    });
+
+    document.getElementById('lab-restore-all').addEventListener('click', () => {
+      removedParts = new Set();
+      renderSystemLab();
+    });
+
+    /* ===================== MINI SORT GAME ===================== */
+    const SORT_ITEMS = [
+      { id: 'digest', icon: '🍽️', name: 'ระบบย่อยอาหาร', ans: 'natural', exp: 'เกิดขึ้นเองตามธรรมชาติในร่างกายมนุษย์' },
+      { id: 'traffic', icon: '🚦', name: 'ระบบไฟจราจร', ans: 'human', exp: 'มนุษย์สร้างขึ้นเพื่อควบคุมการจราจร' },
+      { id: 'solar', icon: '🪐', name: 'ระบบสุริยะ', ans: 'natural', exp: 'เกิดขึ้นเองตามธรรมชาติในอวกาศ' },
+      { id: 'washer', icon: '🧺', name: 'เครื่องซักผ้า', ans: 'human', exp: 'เทคโนโลยีที่มนุษย์สร้างขึ้นเพื่อช่วยซักผ้า' },
+      { id: 'forest', icon: '🌳', name: 'ระบบนิเวศป่าไม้', ans: 'natural', exp: 'ความสัมพันธ์ของสิ่งมีชีวิตและสิ่งแวดล้อมตามธรรมชาติ' },
+      { id: 'waterfilter', icon: '💧', name: 'เครื่องกรองน้ำดื่ม', ans: 'human', exp: 'มนุษย์สร้างขึ้นเพื่อเปลี่ยนน้ำไม่สะอาดให้ดื่มได้' },
+    ];
+
+    function renderSortGame() {
+      const grid = document.getElementById('sort-game-grid');
+      grid.innerHTML = '';
+      let correct = 0;
+
+      SORT_ITEMS.forEach(item => {
+        const chosen = state.sortAnswers[item.id];
+        const isCorrect = chosen === item.ans;
+        if (isCorrect) correct++;
+
+        const card = document.createElement('div');
+        card.className = 'sort-card' + (chosen ? (isCorrect ? ' correct' : ' wrong') : '');
+        card.innerHTML = `
+          <div>
+            <div class="sc-icon">${item.icon}</div>
+            <div class="sc-title">${item.name}</div>
+          </div>
+          <div class="sc-btns">
+            <button class="btn-sm ${chosen === 'natural' ? 'btn-primary' : ''}" data-pick="natural">🌿 ธรรมชาติ</button>
+            <button class="btn-sm ${chosen === 'human' ? 'btn-primary' : ''}" data-pick="human">🛠️ มนุษย์สร้าง</button>
+          </div>
+          <div class="sort-feedback" style="color:${chosen ? (isCorrect ? 'var(--output-c)' : 'var(--danger)') : 'var(--muted)'}">
+            ${chosen ? (isCorrect ? '✔ ถูกต้อง! ' : '✘ ลองอีกครั้ง! ') + (isCorrect ? item.exp : '') : 'เลือกคำตอบได้เลย'}
+          </div>
+        `;
+        card.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            state.sortAnswers[item.id] = b.dataset.pick;
+            saveState();
+            renderSortGame();
+          });
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById('sort-score-pill').textContent = `คะแนน: ${correct} / ${SORT_ITEMS.length}`;
+    }
+
+    /* ===================== SECTION 2: IPOF SIMULATOR ===================== */
+    const DEVICES = {
+      fan: {
+        title: 'พัดลมไฟฟ้า',
+        goal: 'วัตถุประสงค์: เปลี่ยนพลังงานไฟฟ้าให้เป็นลมเย็นเพื่อคลายความร้อน',
+        hasFeedback: false,
+        defaults: { level: 2, fbOn: false },
+        inputText: 'พลังงานไฟฟ้า + คำสั่งกดปุ่มระดับความแรง',
+        processText: 'มอเตอร์ไฟฟ้าหมุนใบพัดเพื่อพัดพาอากาศ',
+        outputText: 'ลมเย็น / การหมุนเวียนของอากาศ',
+        feedbackText: 'ไม่มีข้อมูลย้อนกลับ (พัดลมธรรมดาหมุนคงที่ตามเบอร์ที่กด ไม่ปรับเองตามอุณหภูมิห้อง)',
+        controlsHtml: (v) => `
+          <div class="control-group">
+            <label><span>ปุ่มระดับความแรง (Input)</span><span id="lbl-fan-lvl">${v.level === 0 ? 'ปิด (0)' : 'เบอร์ ' + v.level}</span></label>
+            <input type="range" id="ctrl-fan-lvl" min="0" max="3" step="1" value="${v.level}" />
+          </div>
+          <div class="card-soft" style="font-size:0.84rem; padding:0.7rem 0.85rem;">
+            ℹ️ สังเกตว่าแม้ห้องจะเย็นหรือร้อนแค่ไหน พัดลมธรรมดาก็<strong>ไม่ปรับความแรงเอง</strong> เพราะ<strong>ไม่มี Feedback</strong>
+          </div>
+        `,
+        bindControls(v, redraw) {
+          const r = document.getElementById('ctrl-fan-lvl');
+          r.addEventListener('input', () => { v.level = Number(r.value); redraw(); });
+        },
+        compute(v) {
+          const speeds = ['หยุดหมุน', '1.4s', '0.7s', '0.32s'];
+          const airflow = ['0 (ไม่มีลม)', 'ลมอ่อน (22 ลบ.ม./นาที)', 'ลมปานกลาง (40 ลบ.ม./นาที)', 'ลมแรง (58 ลบ.ม./นาที)'];
+          return {
+            inLive: v.level === 0 ? 'ปิดสวิตช์ • ไม่มีกระแสไฟเข้ามอเตอร์' : `ไฟฟ้าเข้ามอเตอร์ • กดเบอร์ ${v.level}`,
+            prLive: v.level === 0 ? 'มอเตอร์หยุดนิ่ง' : `มอเตอร์กำลังหมุนใบพัดระดับ ${v.level}`,
+            ouLive: airflow[v.level],
+            fbLive: 'ไม่มีเซ็นเซอร์ตรวจจับกลับไปควบคุมมอเตอร์',
+            bannerClass: v.level === 0 ? 'status-warn' : 'status-ok',
+            bannerText: v.level === 0 ? '⏸️ พัดลมปิดอยู่ ลองเลื่อนปุ่มเป็นเบอร์ 1–3 เพื่อป้อนคำสั่ง (Input)' : `🌀 พัดลมกำลังเป่าลมระดับ ${v.level} อย่างต่อเนื่อง (ไม่มี Feedback)`,
+            speed: speeds[v.level],
+            active: v.level > 0,
+            svg: `
+              <svg viewBox="0 0 240 220" aria-label="จำลองพัดลมไฟฟ้า">
+                <rect x="85" y="182" width="70" height="18" rx="9" fill="#334155"/>
+                <rect x="112" y="138" width="16" height="46" fill="#64748b"/>
+                <circle cx="120" cy="105" r="64" fill="var(--surface)" stroke="#94a3b8" stroke-width="5"/>
+                <g class="fan-blades ${v.level > 0 ? 'fan-running' : ''}" style="--fan-speed:${speeds[v.level]}">
+                  <ellipse cx="120" cy="68" rx="14" ry="26" fill="#0284c7" opacity="0.88"/>
+                  <ellipse cx="152" cy="124" rx="14" ry="26" fill="#0284c7" opacity="0.88" transform="rotate(120 152 124)"/>
+                  <ellipse cx="88" cy="124" rx="14" ry="26" fill="#0284c7" opacity="0.88" transform="rotate(240 88 124)"/>
+                </g>
+                <circle cx="120" cy="105" r="14" fill="#1e293b"/>
+                <circle cx="120" cy="105" r="6" fill="#38bdf8"/>
+                ${v.level > 0 ? `<text x="120" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="var(--output-c)">กำลังพัดลมระดับ ${v.level}</text>` : `<text x="120" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">ปิดอยู่</text>`}
+              </svg>
+            `
+          };
+        }
+      },
+      rice: {
+        title: 'หม้อหุงข้าวไฟฟ้า',
+        goal: 'วัตถุประสงค์: หุงข้าวสารและน้ำให้สุกพอดีและอุ่นไว้ได้ไม่ไหม้',
+        hasFeedback: true,
+        defaults: { progress: 100, fbOn: true },
+        inputText: 'พลังงานไฟฟ้า + ข้าวสาร + น้ำ + การกดสวิตช์หุง',
+        processText: 'แผ่นความร้อนต้มน้ำและข้าวให้เดือดจนสุก',
+        outputText: 'ข้าวสุกนุ่มพร้อมรับประทาน',
+        feedbackText: 'เทอร์โมสตัทตรวจจับอุณหภูมิ เมื่อน้ำแห้ง/อุณหภูมิเกิน 100°C จะดีดสวิตช์เข้าสู่โหมด "อุ่น"',
+        controlsHtml: (v) => `
+          <div class="control-group">
+            <label><span>จำลองความคืบหน้าการหุง</span><span>${v.progress}%</span></label>
+            <input type="range" id="ctrl-rice-prog" min="0" max="100" step="10" value="${v.progress}" />
+          </div>
+          <div class="switch-row">
+            <span>🔁 เปิดใช้งานเทอร์โมสตัท (Feedback)</span>
+            <input type="checkbox" id="ctrl-rice-fb" ${v.fbOn ? 'checked' : ''} />
+          </div>
+        `,
+        bindControls(v, redraw) {
+          const p = document.getElementById('ctrl-rice-prog');
+          const f = document.getElementById('ctrl-rice-fb');
+          p.addEventListener('input', () => { v.progress = Number(p.value); redraw(); });
+          f.addEventListener('change', () => { v.fbOn = f.checked; redraw(); });
+        },
+        compute(v) {
+          let temp = 28 + Math.round(v.progress * 0.72);
+          let burned = false;
+          let warmMode = false;
+          if (v.progress >= 90) {
+            if (v.fbOn) { warmMode = true; temp = 68; }
+            else { burned = true; temp = 135; }
+          }
+          const potColor = burned ? '#7f1d1d' : (warmMode ? '#d97706' : '#0284c7');
+          return {
+            inLive: 'ข้าวสาร + น้ำ + กระแสไฟฟ้า 220V',
+            prLive: burned ? 'ให้ความร้อนสูงต่อไปไม่หยุด!' : (warmMode ? 'ตัดเป็นไฟอุ่นอัตโนมัติ (68°C)' : `กำลังต้มน้ำและหุงข้าว (${temp}°C)`),
+            ouLive: burned ? '⚠️ ข้าวไหม้ติดก้นหม้อ!' : (warmMode ? 'ข้าวสุกนุ่ม กำลังอุ่นพร้อมทาน' : `ข้าวกำลังสุก (${v.progress}%)`),
+            fbLive: !v.fbOn ? 'ปิดเทอร์โมสตัท — ระบบไม่รู้ว่าน้ำแห้งแล้ว!' : (warmMode ? 'อุณหภูมิเกิน 100°C → ส่งสัญญาณดีดสวิตช์เป็นโหมดอุ่น!' : `เทอร์โมสตัทวัดได้ ${temp}°C → หุงต่อ`),
+            bannerClass: burned ? 'status-bad' : (warmMode ? 'status-ok' : 'status-warn'),
+            bannerText: burned ? '🔥 ข้าวไหม้! เพราะไม่มี Feedback (เทอร์โมสตัท) คอยตัดไฟเมื่อข้าวสุก' : (warmMode ? '✅ เทอร์โมสตัททำงาน! ตัดเข้าโหมด "อุ่น" ได้พอดี ข้าวสุกนุ่มไม่ไหม้' : `🍚 กำลังหุงข้าว ${v.progress}% ลองเลื่อนไป 90–100% แล้วเทียบตอนเปิด/ปิด Feedback`),
+            svg: `
+              <svg viewBox="0 0 240 220" aria-label="จำลองหม้อหุงข้าว">
+                ${v.progress >= 30 ? `
+                  <path class="steam-line" d="M98 76 Q92 60 100 46" stroke="${burned ? '#ef4444' : '#94a3b8'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path class="steam-line" style="animation-delay:.4s" d="M122 72 Q128 54 120 40" stroke="${burned ? '#ef4444' : '#94a3b8'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path class="steam-line" style="animation-delay:.8s" d="M144 76 Q138 58 146 46" stroke="${burned ? '#ef4444' : '#94a3b8'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+                ` : ''}
+                <path d="M62 104 Q120 56 178 104 Z" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+                <rect x="108" y="68" width="24" height="10" rx="5" fill="#475569"/>
+                <rect x="58" y="104" width="124" height="82" rx="20" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+                <rect x="86" y="128" width="68" height="36" rx="8" fill="${potColor}"/>
+                <circle cx="106" cy="146" r="6" fill="${warmMode ? '#fde047' : '#334155'}"/>
+                <circle cx="134" cy="146" r="6" fill="${!warmMode && !burned ? '#22c55e' : (burned ? '#ef4444' : '#334155')}"/>
+                <text x="120" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="${burned ? '#dc2626' : 'var(--text)'}">${burned ? 'โหมดหุงค้าง (ไหม้! ' + temp + '°C)' : (warmMode ? 'โหมดอุ่น (Warm ' + temp + '°C)' : 'โหมดหุง (Cook ' + temp + '°C)')}</text>
+              </svg>
+            `
+          };
+        }
+      },
+      ac: {
+        title: 'เครื่องปรับอากาศ (แอร์)',
+        goal: 'วัตถุประสงค์: ปรับอุณหภูมิในห้องให้เย็นสบายตามค่าที่ตั้งไว้',
+        hasFeedback: true,
+        defaults: { target: 25, room: 30, fbOn: true },
+        inputText: 'พลังงานไฟฟ้า + อุณหภูมิที่ตั้งไว้จากรีโมท',
+        processText: 'คอมเพรสเซอร์และสารทำความเย็นดูดความร้อนออกจากห้อง',
+        outputText: 'ลมเย็นภายในห้องตามต้องการ',
+        feedbackText: 'เซ็นเซอร์วัดอุณหภูมิห้องเทียบกับค่าที่ตั้ง เพื่อลด/ตัดการทำงานของคอมเพรสเซอร์',
+        controlsHtml: (v) => `
+          <div class="control-group">
+            <label><span>อุณหภูมิที่ตั้งไว้ (Input)</span><span>${v.target}°C</span></label>
+            <input type="range" id="ctrl-ac-target" min="18" max="30" step="1" value="${v.target}" />
+          </div>
+          <div class="control-group">
+            <label><span>อุณหภูมิห้องจริงขณะนี้</span><span>${v.room}°C</span></label>
+            <input type="range" id="ctrl-ac-room" min="18" max="36" step="1" value="${v.room}" />
+          </div>
+          <div class="switch-row">
+            <span>🔁 เปิดเซ็นเซอร์วัดอุณหภูมิ (Feedback)</span>
+            <input type="checkbox" id="ctrl-ac-fb" ${v.fbOn ? 'checked' : ''} />
+          </div>
+        `,
+        bindControls(v, redraw) {
+          const t = document.getElementById('ctrl-ac-target');
+          const r = document.getElementById('ctrl-ac-room');
+          const f = document.getElementById('ctrl-ac-fb');
+          t.addEventListener('input', () => { v.target = Number(t.value); redraw(); });
+          r.addEventListener('input', () => { v.room = Number(r.value); redraw(); });
+          f.addEventListener('change', () => { v.fbOn = f.checked; redraw(); });
+        },
+        compute(v) {
+          const diff = v.room - v.target;
+          const overCool = !v.fbOn && diff <= 0;
+          const eco = v.fbOn && diff <= 0;
+          const cooling = !eco;
+          return {
+            inLive: `ไฟฟ้า + ตั้งค่าอุณหภูมิ ${v.target}°C`,
+            prLive: overCool ? 'คอมเพรสเซอร์ยังอัดลมเย็นเต็มกำลังไม่ยอมตัด!' : (eco ? 'ลด/พักการทำงานคอมเพรสเซอร์ (ประหยัดไฟ)' : `เร่งทำความเย็น (ต่างอยู่ +${diff}°C)`),
+            ouLive: overCool ? '❄️ ห้องหนาวเกินไปและเปลืองไฟ!' : (eco ? `คงอุณหภูมิห้องเย็นสบายที่ ${v.room}°C` : 'ลมเย็นกำลังลดอุณหภูมิห้อง'),
+            fbLive: !v.fbOn ? 'ปิดเซ็นเซอร์ — แอร์ไม่รู้อุณหภูมิห้องจริง!' : (eco ? `วัดได้ ${v.room}°C ≤ ${v.target}°C → ส่งสัญญาณตัดคอมเพรสเซอร์` : `วัดได้ ${v.room}°C > ${v.target}°C → สั่งทำความเย็นต่อ`),
+            bannerClass: overCool ? 'status-bad' : (eco ? 'status-ok' : 'status-warn'),
+            bannerText: overCool ? '🥶 ห้องหนาวเกินไปและกินไฟ! เพราะปิดเซ็นเซอร์ Feedback แอร์จึงไม่ยอมตัด' : (eco ? `✅ อุณหภูมิห้องถึงเป้าแล้ว (${v.room}°C) เซ็นเซอร์สั่งตัดคอมเพรสเซอร์อัตโนมัติ` : `❄️ กำลังลดอุณหภูมิจาก ${v.room}°C ลงสู่ ${v.target}°C`),
+            svg: `
+              <svg viewBox="0 0 260 220" aria-label="จำลองเครื่องปรับอากาศ">
+                <rect x="28" y="34" width="204" height="72" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+                <rect x="44" y="84" width="172" height="10" rx="4" fill="#334155"/>
+                <rect x="168" y="48" width="46" height="24" rx="6" fill="#0f172a"/>
+                <text x="191" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="${overCool ? '#f87171' : '#38bdf8'}">${v.target}°C</text>
+                ${cooling ? `
+                  <path class="steam-line" d="M70 112 L58 156" stroke="${overCool ? '#dc2626' : '#0284c7'}" stroke-width="4" stroke-linecap="round"/>
+                  <path class="steam-line" style="animation-delay:.3s" d="M130 112 L130 162" stroke="${overCool ? '#dc2626' : '#0284c7'}" stroke-width="4" stroke-linecap="round"/>
+                  <path class="steam-line" style="animation-delay:.6s" d="M190 112 L202 156" stroke="${overCool ? '#dc2626' : '#0284c7'}" stroke-width="4" stroke-linecap="round"/>
+                ` : ''}
+                <rect x="52" y="168" width="156" height="34" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+                <text x="130" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">ห้องจริง: ${v.room}°C • ${eco ? 'พักคอมฯ' : 'กำลังเป่าเย็น'}</text>
+              </svg>
+            `
+          };
+        }
+      },
+      kettle: {
+        title: 'กาต้มน้ำไฟฟ้าอัตโนมัติ',
+        goal: 'วัตถุประสงค์: ต้มน้ำให้เดือด 100°C และตัดไฟเองเพื่อความปลอดภัย',
+        hasFeedback: true,
+        defaults: { temp: 100, fbOn: true },
+        inputText: 'พลังงานไฟฟ้า + น้ำสะอาด + การกดสวิตช์เปิด',
+        processText: 'ขดลวดความร้อนเปลี่ยนพลังงานไฟฟ้าเป็นความร้อนต้มน้ำ',
+        outputText: 'น้ำร้อนเดือด 100°C',
+        feedbackText: 'แผ่นไบเมทัล/เซ็นเซอร์ไอน้ำตรวจจับความเดือด เพื่อดีดสวิตช์ตัดไฟอัตโนมัติ',
+        controlsHtml: (v) => `
+          <div class="control-group">
+            <label><span>อุณหภูมิน้ำในกา</span><span>${v.temp}°C</span></label>
+            <input type="range" id="ctrl-ket-temp" min="25" max="100" step="5" value="${v.temp}" />
+          </div>
+          <div class="switch-row">
+            <span>🔁 เปิดสวิตช์ตัดไฟอัตโนมัติ (Feedback)</span>
+            <input type="checkbox" id="ctrl-ket-fb" ${v.fbOn ? 'checked' : ''} />
+          </div>
+        `,
+        bindControls(v, redraw) {
+          const t = document.getElementById('ctrl-ket-temp');
+          const f = document.getElementById('ctrl-ket-fb');
+          t.addEventListener('input', () => { v.temp = Number(t.value); redraw(); });
+          f.addEventListener('change', () => { v.fbOn = f.checked; redraw(); });
+        },
+        compute(v) {
+          const boiling = v.temp >= 100;
+          const autoOff = boiling && v.fbOn;
+          const danger = boiling && !v.fbOn;
+          return {
+            inLive: 'น้ำในกา + กระแสไฟฟ้า 220V',
+            prLive: autoOff ? 'ตัดวงจรไฟฟ้าแล้ว (ปลอดภัย)' : (danger ? 'ต้มเดือดต่อเนื่องไม่ยอมตัด!' : `กำลังให้ความร้อนแก่น้ำ (${v.temp}°C)`),
+            ouLive: danger ? '⚠️ น้ำเดือดล้น/แห้ง เสี่ยงอันตราย!' : (autoOff ? 'น้ำเดือด 100°C พร้อมชงเครื่องดื่ม' : `น้ำอุ่นขึ้นเป็น ${v.temp}°C`),
+            fbLive: !v.fbOn ? 'ปิดระบบตัดไฟ — ไอน้ำไม่สั่งปิดสวิตช์!' : (autoOff ? 'ตรวจพบไอน้ำเดือด 100°C → ดีดสวิตช์ตัดไฟอัตโนมัติ!' : `ยังไม่ถึง 100°C (${v.temp}°C) → ต้มต่อ`),
+            bannerClass: danger ? 'status-bad' : (autoOff ? 'status-ok' : 'status-warn'),
+            bannerText: danger ? '⚠️ อันตราย! น้ำเดือดแห้งอาจไหม้หรือไฟฟ้าลัดวงจรได้เพราะไม่มี Feedback ตัดไฟ' : (autoOff ? '✅ น้ำเดือด 100°C แล้ว สวิตช์ Feedback ตัดไฟอัตโนมัติอย่างปลอดภัย' : `♨️ กำลังต้มน้ำ (${v.temp}°C) ลองเลื่อนไป 100°C เพื่อทดสอบการตัดไฟ`),
+            svg: `
+              <svg viewBox="0 0 240 220" aria-label="จำลองกาต้มน้ำไฟฟ้า">
+                ${v.temp >= 75 ? `
+                  <path class="steam-line" d="M108 66 Q102 48 112 34" stroke="${danger ? '#dc2626' : '#94a3b8'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path class="steam-line" style="animation-delay:.5s" d="M132 64 Q140 48 130 32" stroke="${danger ? '#dc2626' : '#94a3b8'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+                ` : ''}
+                <path d="M160 88 Q202 90 198 140 Q194 166 160 162" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                <path d="M72 86 L62 172 L166 172 L156 86 Z" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+                <path d="M70 118 L66 168 L162 168 L158 118 Z" fill="${danger ? '#ef4444' : '#0284c7'}" opacity="0.45"/>
+                <rect x="64" y="72" width="100" height="14" rx="7" fill="#334155"/>
+                <rect x="52" y="172" width="124" height="16" rx="6" fill="#1e293b"/>
+                <circle cx="114" cy="180" r="5" fill="${autoOff ? '#22c55e' : (danger ? '#ef4444' : '#fbbf24')}"/>
+                <text x="114" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="${danger ? '#dc2626' : 'var(--text)'}">${v.temp}°C • ${autoOff ? 'ตัดไฟแล้ว' : (danger ? 'ไม่ตัดไฟ!' : 'กำลังต้ม')}</text>
+              </svg>
+            `
+          };
+        }
+      }
+    };
+
+    let currentDev = 'fan';
+    const devValues = {};
+    Object.keys(DEVICES).forEach(k => devValues[k] = { ...DEVICES[k].defaults });
+    let stepTimer = null;
+
+    function markDeviceTried(devKey) {
+      if (!state.devicesTried.includes(devKey)) {
+        state.devicesTried.push(devKey);
+        saveState();
+      }
+    }
+
+    function renderSimDevice(rebuildControls = true) {
+      const dev = DEVICES[currentDev];
+      const v = devValues[currentDev];
+      const out = dev.compute(v);
+
+      document.getElementById('sim-device-title').textContent = dev.title;
+      document.getElementById('sim-device-goal').textContent = dev.goal;
+      const fbTag = document.getElementById('sim-fb-tag');
+      if (dev.hasFeedback) {
+        fbTag.textContent = v.fbOn ? '🟢 มี Feedback (เปิด)' : '🔴 ปิด Feedback';
+        fbTag.style.borderColor = v.fbOn ? 'var(--output-c)' : 'var(--danger)';
+        fbTag.style.color = v.fbOn ? 'var(--output-c)' : 'var(--danger)';
+      } else {
+        fbTag.textContent = '⚪ ไม่มี Feedback';
+        fbTag.style.borderColor = 'var(--border)';
+        fbTag.style.color = 'var(--muted)';
+      }
+
+      if (rebuildControls) {
+        document.getElementById('sim-controls').innerHTML = dev.controlsHtml(v);
+        dev.bindControls(v, () => { markDeviceTried(currentDev); renderSimDevice(false); });
+      } else {
+        // update slider value labels smoothly without losing focus
+        const labels = document.querySelectorAll('#sim-controls label span:last-child');
+        if (currentDev === 'fan' && labels[0]) labels[0].textContent = v.level === 0 ? 'ปิด (0)' : 'เบอร์ ' + v.level;
+        if (currentDev === 'rice' && labels[0]) labels[0].textContent = v.progress + '%';
+        if (currentDev === 'ac') {
+          if (labels[0]) labels[0].textContent = v.target + '°C';
+          if (labels[1]) labels[1].textContent = v.room + '°C';
+        }
+        if (currentDev === 'kettle' && labels[0]) labels[0].textContent = v.temp + '°C';
+      }
+
+      document.getElementById('sim-svg-container').innerHTML = out.svg;
+      const b = document.getElementById('sim-status-banner');
+      b.className = 'status-banner ' + out.bannerClass;
+      b.textContent = out.bannerText;
+
+      document.getElementById('fn-input-body').textContent = dev.inputText;
+      document.getElementById('fn-input-live').textContent = 'สถานะ: ' + out.inLive;
+      document.getElementById('fn-process-body').textContent = dev.processText;
+      document.getElementById('fn-process-live').textContent = 'สถานะ: ' + out.prLive;
+      document.getElementById('fn-output-body').textContent = dev.outputText;
+      document.getElementById('fn-output-live').textContent = 'สถานะ: ' + out.ouLive;
+      document.getElementById('fn-feedback-body').textContent = dev.feedbackText;
+      document.getElementById('fn-feedback-live').textContent = 'สถานะ: ' + out.fbLive;
+      document.getElementById('fn-feedback').classList.toggle('disabled-fb', !dev.hasFeedback || !v.fbOn);
+    }
+
+    document.querySelectorAll('#sim-device-tabs .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+        document.querySelectorAll('.flow-node').forEach(n => n.classList.remove('glow'));
+        document.querySelectorAll('#sim-device-tabs .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDev = btn.dataset.dev;
+        markDeviceTried(currentDev);
+        renderSimDevice(true);
+      });
+    });
+
+    document.getElementById('btn-sim-reset').addEventListener('click', () => {
+      devValues[currentDev] = { ...DEVICES[currentDev].defaults };
+      renderSimDevice(true);
+    });
+
+    document.getElementById('btn-sim-step').addEventListener('click', () => {
+      markDeviceTried(currentDev);
+      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+      const nodes = ['fn-input', 'fn-process', 'fn-output', 'fn-feedback'];
+      let i = 0;
+      const highlight = () => {
+        nodes.forEach(id => document.getElementById(id).classList.remove('glow'));
+        if (i < nodes.length) {
+          document.getElementById(nodes[i]).classList.add('glow');
+          i++;
+        } else {
+          clearInterval(stepTimer);
+          stepTimer = null;
+        }
+      };
+      highlight();
+      stepTimer = setInterval(highlight, 950);
+    });
+
+    /* ===================== SECTION 3: SYSTEM ANALYSIS ===================== */
+    const ANALYSIS_SCENARIOS = [
+      {
+        id: 'filter',
+        label: '💧 เครื่องกรองน้ำ',
+        title: 'เครื่องกรองน้ำดื่มในครัวเรือน',
+        goal: 'วัตถุประสงค์: เปลี่ยนน้ำประปาหรือน้ำดิบให้เป็นน้ำสะอาดปลอดภัยสำหรับดื่ม',
+        cards: [
+          { id: 'c1', text: 'น้ำประปา / น้ำดิบที่มีสิ่งเจือปน', slot: 'input', exp: 'เป็นวัตถุดิบที่ป้อนเข้าสู่เครื่องกรอง' },
+          { id: 'c2', text: 'การกรองผ่านไส้กรองตะกอนและคาร์บอน', slot: 'process', exp: 'เป็นขั้นตอนดักจับสิ่งสกปรก กลิ่น และเชื้อโรค' },
+          { id: 'c3', text: 'น้ำสะอาดพร้อมดื่ม', slot: 'output', exp: 'เป็นผลลัพธ์ที่ได้ตามวัตถุประสงค์' },
+          { id: 'c4', text: 'ไม่มีข้อมูลย้อนกลับ (เครื่องกรองพื้นฐาน)', slot: 'feedback', exp: 'เครื่องกรองน้ำแบบพื้นฐานไม่มีเซ็นเซอร์ตรวจวัดกลับไปปรับการกรองเอง' },
+        ],
+        diagnostics: [
+          { q: '❓ หากไส้กรองอุดตันหรือหมดอายุ จะเกิดอะไรขึ้น?', a: 'น้ำสะอาดจะไหลช้าลงหรืออาจมีกลิ่น/สิ่งเจือปนหลุดออกมา เพราะขั้น Process (การกรอง) ทำงานบกพร่อง' },
+          { q: '⚖️ ผลดีและข้อควรระวังของเครื่องกรองน้ำ', a: 'ผลดี: ลดการซื้อน้ำขวดพลาสติกและประหยัดค่าใช้จ่าย | ข้อควรระวัง: ต้องเปลี่ยนไส้กรองตามรอบเวลาเพื่อความสะอาดปลอดภัย' }
+        ]
+      },
+      {
+        id: 'streetlight',
+        label: '💡 ไฟถนนอัตโนมัติ',
+        title: 'ระบบไฟถนนเปิด-ปิดอัตโนมัติตามแสง',
+        goal: 'วัตถุประสงค์: ให้แสงสว่างบนถนนในเวลากลางคืนและปิดอัตโนมัติเมื่อสว่างเพื่อประหยัดพลังงาน',
+        cards: [
+          { id: 's1', text: 'พลังงานไฟฟ้า + แสงธรรมชาติภายนอก', slot: 'input', exp: 'เป็นพลังงานและข้อมูลสภาพแสงที่เข้าสู่ระบบ' },
+          { id: 's2', text: 'วงจรประมวลผลสั่งเปิด/ปิดหลอดไฟ', slot: 'process', exp: 'เป็นกระบวนการตัดสินใจจ่ายไฟให้หลอดไฟ' },
+          { id: 's3', text: 'แสงสว่างบริเวณถนนยามค่ำคืน', slot: 'output', exp: 'เป็นผลผลิตเพื่อเพิ่มความปลอดภัยบนถนน' },
+          { id: 's4', text: 'เซ็นเซอร์แสง (LDR) วัดความมืด-สว่างส่งกลับไปควบคุม', slot: 'feedback', exp: 'ส่งค่าความเข้มแสงกลับไปสั่งให้เปิดเมื่อมืดและปิดเมื่อสว่าง' },
+        ],
+        diagnostics: [
+          { q: '❓ หากมีใบไม้หรือฝุ่นปิดบังเซ็นเซอร์แสง (LDR) จะเกิดอะไรขึ้น?', a: 'ระบบจะเข้าใจว่า "มืดตลอดเวลา" ทำให้ไฟถนนติดค้างแม้ในเวลากลางวัน สิ้นเปลืองไฟฟ้า' },
+          { q: '⚖️ ผลดีของระบบที่มี Feedback เทียบกับสวิตช์มือ', a: 'ไม่ต้องให้คนคอยเดินเปิด-ปิด ลดการลืมเปิดไฟทิ้งไว้ และเปิดตรงเวลาเมื่อแสงลดลง' }
+        ]
+      },
+      {
+        id: 'washer',
+        label: '🧺 เครื่องซักผ้าอัตโนมัติ',
+        title: 'เครื่องซักผ้าอัตโนมัติ',
+        goal: 'วัตถุประสงค์: ซักทำความสะอาดเสื้อผ้าและปั่นหมาดได้โดยอัตโนมัติ',
+        cards: [
+          { id: 'w1', text: 'เสื้อผ้าสกปรก น้ำ ผงซักฟอก พลังงานไฟฟ้า', slot: 'input', exp: 'เป็นสิ่งต่าง ๆ ที่ใส่เข้าเครื่องก่อนเริ่มทำงาน' },
+          { id: 'w2', text: 'การหมุนซัก ล้างน้ำสะอาด และปั่นหมาด', slot: 'process', exp: 'เป็นลำดับขั้นตอนทำความสะอาดผ้า' },
+          { id: 'w3', text: 'เสื้อผ้าสะอาดและหมาดพร้อมตาก', slot: 'output', exp: 'เป็นผลลัพธ์สุดท้ายที่ผู้ใช้ต้องการ' },
+          { id: 'w4', text: 'เซ็นเซอร์ระดับน้ำและน้ำหนักผ้าปรับปริมาณน้ำ/เวลา', slot: 'feedback', exp: 'ช่วยควบคุมให้ใช้น้ำและเวลาเหมาะสมกับปริมาณผ้าจริง' },
+        ],
+        diagnostics: [
+          { q: '❓ หากท่อน้ำทิ้งอุดตัน ขั้นตอนใดจะหยุดชะงัก?', a: 'ขั้น Process จะระบายน้ำไม่สำเร็จ ทำให้ปั่นหมาดไม่ได้และเครื่องอาจแจ้ง Error หยุดทำงาน' },
+          { q: '⚖️ หากไม่มีเซ็นเซอร์ระดับน้ำจะเกิดอะไรขึ้น?', a: 'อาจเติมน้ำน้อยเกินไปจนซักไม่สะอาด หรือเติมมากเกินไปจนล้นและสิ้นเปลืองน้ำ' }
+        ]
+      },
+      {
+        id: 'plant',
+        label: '🌱 รดน้ำต้นไม้อัตโนมัติ',
+        title: 'ระบบรดน้ำต้นไม้อัตโนมัติตามความชื้นดิน',
+        goal: 'วัตถุประสงค์: รักษาความชื้นในดินให้เหมาะกับการเจริญเติบโตของต้นไม้อัตโนมัติ',
+        cards: [
+          { id: 'p1', text: 'น้ำ + พลังงานไฟฟ้า + ค่าความชื้นดินที่ตั้งไว้', slot: 'input', exp: 'เป็นน้ำ พลังงาน และเงื่อนไขที่ป้อนเข้าสู่ระบบ' },
+          { id: 'p2', text: 'บอร์ดควบคุมสั่งปั๊มน้ำฉีดพ่นผ่านหัวรดน้ำ', slot: 'process', exp: 'เป็นกระบวนการประมวลผลและส่งน้ำไปยังต้นไม้' },
+          { id: 'p3', text: 'ดินชุ่มชื้นและต้นไม้เจริญเติบโตดี', slot: 'output', exp: 'เป็นผลลัพธ์ที่ตรงตามวัตถุประสงค์' },
+          { id: 'p4', text: 'เซ็นเซอร์ความชื้นในดินแจ้งกลับเพื่อสั่งเปิด/ปิดปั๊ม', slot: 'feedback', exp: 'เมื่อดินชุ่มพอแล้วจะส่งข้อมูลกลับไปหยุดปั๊มน้ำไม่ให้รดน้ำมากเกินไป' },
+        ],
+        diagnostics: [
+          { q: '❓ หากถังน้ำหมดแต่เซ็นเซอร์ยังบอกว่าดินแห้ง จะเกิดอะไรขึ้น?', a: 'ปั๊มน้ำอาจทำงานเปล่า (Dry Run) ทำให้มอเตอร์ปั๊มร้อนและชำรุดเสียหายได้' },
+          { q: '⚖️ ผลดีต่อโรงเรียนหรือบ้านเรือน', a: 'ประหยัดเวลาและน้ำ ต้นไม้ไม่เหี่ยวเฉาในช่วงวันหยุดยาวที่ไม่มีคนรดน้ำ' }
+        ]
+      }
+    ];
+
+    let currentAnIdx = 0;
+    let cardPlacement = {}; // cardId -> 'pool' | 'input' | 'process' | 'output' | 'feedback'
+    let cardOrder = [];
+    let selectedCardId = null;
+    let anChecked = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initScenario(idx) {
+      currentAnIdx = idx;
+      const sc = ANALYSIS_SCENARIOS[idx];
+      cardPlacement = {};
+      sc.cards.forEach(c => cardPlacement[c.id] = 'pool');
+      cardOrder = shuffle(sc.cards.map(c => c.id));
+      selectedCardId = null;
+      anChecked = false;
+      document.getElementById('an-feedback-box').innerHTML = '';
+      renderAnalysis();
+    }
+
+    function renderAnalysisTabs() {
+      const tabs = document.getElementById('analysis-tabs');
+      tabs.innerHTML = '';
+      let done = 0;
+      ANALYSIS_SCENARIOS.forEach((sc, idx) => {
+        if (state.analysisSolved[sc.id]) done++;
+        const b = document.createElement('button');
+        b.className = 'chip' + (idx === currentAnIdx ? ' active' : '');
+        b.textContent = sc.label + (state.analysisSolved[sc.id] ? ' ✅' : '');
+        b.addEventListener('click', () => initScenario(idx));
+        tabs.appendChild(b);
+      });
+      document.getElementById('analysis-done-pill').textContent = `ผ่านแล้ว: ${done} / ${ANALYSIS_SCENARIOS.length} สถานการณ์`;
+    }
+
+    function renderAnalysis() {
+      renderAnalysisTabs();
+      const sc = ANALYSIS_SCENARIOS[currentAnIdx];
+      document.getElementById('an-title').textContent = sc.title;
+      document.getElementById('an-goal').textContent = sc.goal;
+
+      const statusChip = document.getElementById('an-status-chip');
+      if (state.analysisSolved[sc.id]) {
+        statusChip.textContent = '✅ วิเคราะห์ถูกต้องแล้ว';
+        statusChip.style.color = 'var(--output-c)';
+        statusChip.style.borderColor = 'var(--output-c)';
+      } else {
+        statusChip.textContent = 'กำลังทำกิจกรรม';
+        statusChip.style.color = 'var(--muted)';
+        statusChip.style.borderColor = 'var(--border)';
+      }
+
+      const containers = {
+        pool: document.getElementById('an-pool'),
+        input: document.getElementById('slot-input-items'),
+        process: document.getElementById('slot-process-items'),
+        output: document.getElementById('slot-output-items'),
+        feedback: document.getElementById('slot-feedback-items'),
+      };
+      Object.values(containers).forEach(el => el.innerHTML = '');
+
+      cardOrder.forEach(cid => {
+        const c = sc.cards.find(x => x.id === cid);
+        const loc = cardPlacement[cid];
+        const el = document.createElement('div');
+        el.className = 'drag-card';
+        el.draggable = true;
+        el.dataset.cid = cid;
+        el.textContent = c.text;
+        if (selectedCardId === cid) el.classList.add('selected');
+        if (anChecked && loc !== 'pool') {
+          el.classList.add(loc === c.slot ? 'is-correct' : 'is-wrong');
+        }
+
+        el.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', cid);
+          selectedCardId = cid;
+        });
+
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          if (loc !== 'pool' && selectedCardId !== cid) {
+            // click card in slot returns it to pool if no other card selected
+            cardPlacement[cid] = 'pool';
+            anChecked = false;
+            renderAnalysis();
+            return;
+          }
+          selectedCardId = selectedCardId === cid ? null : cid;
+          renderAnalysis();
+        });
+
+        containers[loc].appendChild(el);
+      });
+
+      if (containers.pool.children.length === 0) {
+        containers.pool.innerHTML = '<span style="color:var(--muted); font-size:0.86rem;">วางการ์ดครบทุกใบแล้ว! กดปุ่ม "ตรวจคำตอบ" ได้เลย</span>';
+      }
+
+      // Diagnostics
+      const diagList = document.getElementById('an-diag-list');
+      diagList.innerHTML = sc.diagnostics.map(d => `
+        <details class="diag-item">
+          <summary>${d.q} <span style="color:var(--primary); font-size:0.8rem;">(กดดูแนวคำตอบ)</span></summary>
+          <p>${d.a}</p>
+        </details>
+      `).join('');
+    }
+
+    // Bind drop slots & click-to-place
+    document.querySelectorAll('[data-slot]').forEach(slotEl => {
+      const targetSlot = slotEl.dataset.slot;
+      slotEl.addEventListener('dragover', e => { e.preventDefault(); slotEl.classList.add('drag-over'); });
+      slotEl.addEventListener('dragleave', () => slotEl.classList.remove('drag-over'));
+      slotEl.addEventListener('drop', e => {
+        e.preventDefault();
+        slotEl.classList.remove('drag-over');
+        const cid = e.dataTransfer.getData('text/plain') || selectedCardId;
+        if (!cid) return;
+        moveCardToSlot(cid, targetSlot);
+      });
+      slotEl.addEventListener('click', () => {
+        if (selectedCardId) moveCardToSlot(selectedCardId, targetSlot);
+      });
+    });
+
+    function moveCardToSlot(cid, targetSlot) {
+      if (targetSlot !== 'pool') {
+        // if slot already has another card, bounce existing card back to pool (1 card per slot for clarity)
+        Object.keys(cardPlacement).forEach(k => {
+          if (k !== cid && cardPlacement[k] === targetSlot) cardPlacement[k] = 'pool';
+        });
+      }
+      cardPlacement[cid] = targetSlot;
+      selectedCardId = null;
+      anChecked = false;
+      renderAnalysis();
+    }
+
+    document.getElementById('btn-an-check').addEventListener('click', () => {
+      const sc = ANALYSIS_SCENARIOS[currentAnIdx];
+      anChecked = true;
+      let right = 0;
+      const details = [];
+      sc.cards.forEach(c => {
+        const loc = cardPlacement[c.id];
+        if (loc === c.slot) {
+          right++;
+        } else {
+          details.push(`• <strong>${c.text}</strong> → ควรอยู่ใน <em>${slotName(c.slot)}</em> (${c.exp})`);
+        }
+      });
+      const box = document.getElementById('an-feedback-box');
+      if (right === sc.cards.length) {
+        state.analysisSolved[sc.id] = true;
+        saveState();
+        box.innerHTML = `<div class="status-banner status-ok"><span>🎉</span><span>ยอดเยี่ยมมาก! คุณวิเคราะห์องค์ประกอบของ "${sc.title}" ได้ถูกต้องครบทั้ง 4 ส่วน!</span></div>`;
+      } else {
+        box.innerHTML = `<div class="status-banner status-warn" style="flex-direction:column; align-items:flex-start;">
+          <span><strong>ได้ ${right} / ${sc.cards.length} ส่วน</strong> — ลองขยับการ์ดสีแดงให้ตรงช่องนะครับ:</span>
+          <div style="font-size:0.84rem; font-weight:500;">${details.join('<br/>')}</div>
+        </div>`;
+      }
+      renderAnalysis();
+    });
+
+    document.getElementById('btn-an-solution').addEventListener('click', () => {
+      const sc = ANALYSIS_SCENARIOS[currentAnIdx];
+      sc.cards.forEach(c => cardPlacement[c.id] = c.slot);
+      anChecked = true;
+      document.getElementById('an-feedback-box').innerHTML = `
+        <div class="quiz-explain">
+          <strong>เฉลย ${sc.title}:</strong><br/>
+          ${sc.cards.map(c => `• <strong>${slotName(c.slot)}:</strong> ${c.text} — ${c.exp}`).join('<br/>')}
+        </div>`;
+      renderAnalysis();
+    });
+
+    document.getElementById('btn-an-shuffle').addEventListener('click', () => initScenario(currentAnIdx));
+
+    function slotName(k) {
+      return { input: 'ตัวป้อน (Input)', process: 'กระบวนการ (Process)', output: 'ผลผลิต (Output)', feedback: 'ข้อมูลย้อนกลับ (Feedback)' }[k] || k;
+    }
+
+    /* ===================== SECTION 4: QUIZ & SUMMARY ===================== */
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. ข้อใดอธิบายความหมายของ "ระบบ (System)" ได้ถูกต้องที่สุด?',
+        opts: [
+          'สิ่งของที่มีราคาแพงและใช้ไฟฟ้าได้เท่านั้น',
+          'กลุ่มของส่วนประกอบตั้งแต่ 2 ส่วนขึ้นไปที่ทำงานสัมพันธ์กันเพื่อวัตถุประสงค์เดียวกัน',
+          'เครื่องมือชนิดใดก็ได้ที่มีเพียงชิ้นส่วนเดียว',
+          'กระบวนการผลิตสินค้าในโรงงานอุตสาหกรรมเท่านั้น'
+        ],
+        ans: 1,
+        exp: 'ระบบประกอบด้วยหลายส่วนที่ทำงานร่วมกันอย่างสัมพันธ์กันเพื่อบรรลุเป้าหมายเดียวกัน เช่น ระบบร่างกาย หรือจักรยาน'
+      },
+      {
+        q: '2. ข้อใดเป็น "ระบบที่เกิดขึ้นเองตามธรรมชาติ" ทั้งหมด?',
+        opts: [
+          'ระบบหายใจ และระบบไฟจราจร',
+          'ระบบย่อยอาหาร และระบบนิเวศป่าไม้',
+          'จักรยาน และระบบสุริยะ',
+          'หม้อหุงข้าวไฟฟ้า และระบบขนส่งมวลชน'
+        ],
+        ans: 1,
+        exp: 'ระบบย่อยอาหารและระบบนิเวศป่าไม้เกิดขึ้นเองตามธรรมชาติ ส่วนไฟจราจร จักรยาน หม้อหุงข้าว เป็นระบบที่มนุษย์สร้างขึ้น'
+      },
+      {
+        q: '3. ในระบบทางเทคโนโลยีของ "พัดลมไฟฟ้า" สิ่งใดจัดเป็นตัวป้อน (Input)?',
+        opts: [
+          'ลมเย็นที่เป่าออกมา',
+          'การหมุนของมอเตอร์และใบพัด',
+          'พลังงานไฟฟ้าและคำสั่งกดปุ่มระดับความแรง',
+          'เสียงดังจากใบพัด'
+        ],
+        ans: 2,
+        exp: 'ตัวป้อน (Input) คือสิ่งที่ป้อนเข้าสู่ระบบเพื่อให้ทำงาน ได้แก่ พลังงานไฟฟ้าและการกดปุ่มเลือกเบอร์พัดลม'
+      },
+      {
+        q: '4. "การกรองน้ำผ่านไส้กรองตะกอนและคาร์บอน" จัดเป็นองค์ประกอบใดของเครื่องกรองน้ำ?',
+        opts: [
+          'ตัวป้อน (Input)',
+          'กระบวนการ (Process)',
+          'ผลผลิต (Output)',
+          'ข้อมูลย้อนกลับ (Feedback)'
+        ],
+        ans: 1,
+        exp: 'กระบวนการ (Process) คือขั้นตอนที่เปลี่ยนตัวป้อน (น้ำประปา) ให้เป็นผลผลิต (น้ำสะอาด)'
+      },
+      {
+        q: '5. ข้อใดกล่าวถูกต้องเกี่ยวกับ "ข้อมูลย้อนกลับ (Feedback)" ในระบบทางเทคโนโลยี?',
+        opts: [
+          'เทคโนโลยีทุกชนิดต้องมีข้อมูลย้อนกลับเสมอ ขาดไม่ได้',
+          'ข้อมูลย้อนกลับคือผลผลิตสุดท้ายที่ได้จากระบบ',
+          'เทคโนโลยีบางชนิดอาจไม่มีข้อมูลย้อนกลับ เช่น พัดลมธรรมดาหรือกรรไกร',
+          'ข้อมูลย้อนกลับทำให้เครื่องใช้ไฟฟ้าสิ้นเปลืองพลังงานมากขึ้นเสมอ'
+        ],
+        ans: 2,
+        exp: 'ระบบทางเทคโนโลยีจำเป็นต้องมี Input, Process, Output ส่วน Feedback จะมีหรือไม่มีก็ได้ แต่หากมีจะช่วยควบคุมการทำงานให้แม่นยำและปลอดภัยขึ้น'
+      },
+      {
+        q: '6. เมื่อข้าวสุกและน้ำแห้ง หม้อหุงข้าวไฟฟ้าจะตัดเข้าสู่ "โหมดอุ่น" ได้เองเพราะส่วนประกอบใด?',
+        opts: [
+          'ตัวป้อน (ข้าวสารและน้ำ)',
+          'ผลผลิต (ไอน้ำ)',
+          'ข้อมูลย้อนกลับจากเทอร์โมสตัทตรวจจับอุณหภูมิ',
+          'สายไฟเชื่อมต่อปลั๊ก'
+        ],
+        ans: 2,
+        exp: 'เทอร์โมสตัททำหน้าที่เป็น Feedback คอยตรวจจับอุณหภูมิที่พุ่งสูงขึ้นเมื่อน้ำแห้ง แล้วส่งสัญญาณตัดเข้าโหมดอุ่น'
+      },
+      {
+        q: '7. ในระบบไฟถนนเปิด-ปิดอัตโนมัติ หากมีใบไม้ไปปิดบังเซ็นเซอร์แสง (LDR) จนมืดสนิท จะเกิดผลอย่างไร?',
+        opts: [
+          'หลอดไฟจะเปิดติดค้างแม้ในเวลากลางวัน',
+          'หลอดไฟจะดับตลอดเวลาแม้ตอนกลางคืน',
+          'หลอดไฟจะเปลี่ยนสีได้เอง',
+          'ไม่มีผลใด ๆ ต่อการทำงาน'
+        ],
+        ans: 0,
+        exp: 'เซ็นเซอร์แสงอ่านค่าความมืดผิดพลาดและส่ง Feedback ว่ารอบข้างมืด ระบบจึงสั่งเปิดไฟค้างไว้'
+      },
+      {
+        q: '8. ข้อใดคือขั้นตอนแรกที่เหมาะสมที่สุดในการวิเคราะห์ระบบทางเทคโนโลยี?',
+        opts: [
+          'ถอดชิ้นส่วนทุกชิ้นออกมาดูราคา',
+          'ระบุวัตถุประสงค์ของเทคโนโลยีนั้นว่ามีไว้ทำอะไร',
+          'ซ่อมแซมทันทีโดยไม่ต้องดูการทำงาน',
+          'เปลี่ยนแหล่งพลังงานให้แรงขึ้น'
+        ],
+        ans: 1,
+        exp: 'การวิเคราะห์ระบบเริ่มจาก 1) ระบุวัตถุประสงค์ 2) ระบุองค์ประกอบ IPOF 3) วิเคราะห์ความสัมพันธ์และผลกระทบ'
+      }
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+      let answered = 0;
+
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const picked = state.quizAnswers[qi];
+        const hasPicked = picked !== undefined;
+        if (hasPicked) answered++;
+
+        const qCard = document.createElement('div');
+        qCard.className = 'card-soft';
+        qCard.style.marginBottom = '0.9rem';
+        qCard.innerHTML = `<div style="font-weight:700; margin-bottom:0.6rem;">${item.q}</div>`;
+
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option';
+          btn.textContent = `${['ก.', 'ข.', 'ค.', 'ง.'][oi]} ${opt}`;
+          if (hasPicked) {
+            btn.disabled = true;
+            if (oi === item.ans) btn.classList.add('opt-correct');
+            else if (oi === picked) btn.classList.add('opt-wrong');
+          }
+          btn.addEventListener('click', () => {
+            state.quizAnswers[qi] = oi;
+            saveState();
+            renderQuiz();
+          });
+          qCard.appendChild(btn);
+        });
+
+        if (hasPicked) {
+          const exp = document.createElement('div');
+          exp.className = 'quiz-explain';
+          const ok = picked === item.ans;
+          exp.style.borderLeftColor = ok ? 'var(--output-c)' : 'var(--danger)';
+          exp.innerHTML = `<strong>${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูกต้อง'}</strong> ${item.exp}`;
+          qCard.appendChild(exp);
+        }
+
+        box.appendChild(qCard);
+      });
+
+      document.getElementById('quiz-score-pill').textContent = `ตอบแล้ว: ${answered} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    document.getElementById('btn-quiz-retry').addEventListener('click', () => {
+      state.quizAnswers = {};
+      saveState();
+      renderQuiz();
+    });
+
+    /* ===================== STUDENT INPUTS & PROGRESS ===================== */
+    const inName = document.getElementById('student-name');
+    const inRoom = document.getElementById('student-room');
+    const inNo = document.getElementById('student-no');
+    inName.value = state.student.name || '';
+    inRoom.value = state.student.room || '';
+    inNo.value = state.student.no || '';
+    [inName, inRoom, inNo].forEach((el, idx) => {
+      el.addEventListener('input', () => {
+        if (idx === 0) state.student.name = el.value;
+        if (idx === 1) state.student.room = el.value;
+        if (idx === 2) state.student.no = el.value;
+        saveState();
+      });
+    });
+
+    function updateProgressUI() {
+      const sortRight = SORT_ITEMS.filter(x => state.sortAnswers[x.id] === x.ans).length;
+      const devCount = state.devicesTried.length;
+      const anCount = ANALYSIS_SCENARIOS.filter(s => state.analysisSolved[s.id]).length;
+      const quizRight = QUIZ_QUESTIONS.filter((q, i) => state.quizAnswers[i] === q.ans).length;
+
+      const totalTasks = SORT_ITEMS.length + Object.keys(DEVICES).length + ANALYSIS_SCENARIOS.length + QUIZ_QUESTIONS.length;
+      const doneTasks = sortRight + devCount + anCount + Object.keys(state.quizAnswers).length;
+      const pct = Math.min(100, Math.round((doneTasks / totalTasks) * 100));
+
+      document.getElementById('progress-label').textContent = `ความคืบหน้าบทเรียน: ${pct}%`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-score').textContent = `คะแนนสะสม: ${sortRight + anCount * 2 + quizRight}`;
+
+      document.getElementById('badge-1').style.display = sortRight === SORT_ITEMS.length ? 'inline-block' : 'none';
+      document.getElementById('badge-2').style.display = devCount >= 3 ? 'inline-block' : 'none';
+      document.getElementById('badge-3').style.display = anCount === ANALYSIS_SCENARIOS.length ? 'inline-block' : 'none';
+      document.getElementById('badge-4').style.display = Object.keys(state.quizAnswers).length === QUIZ_QUESTIONS.length ? 'inline-block' : 'none';
+
+      document.getElementById('sum-sort').textContent = `${sortRight}/${SORT_ITEMS.length}`;
+      document.getElementById('sum-sim').textContent = `${devCount}/${Object.keys(DEVICES).length}`;
+      document.getElementById('sum-an').textContent = `${anCount}/${ANALYSIS_SCENARIOS.length}`;
+      document.getElementById('sum-quiz').textContent = `${quizRight}/${QUIZ_QUESTIONS.length}`;
+
+      const msg = document.getElementById('sum-message');
+      if (quizRight >= 7 && anCount >= 3) {
+        msg.className = 'status-banner status-ok';
+        msg.textContent = '🌟 ยอดเยี่ยมมาก! คุณเข้าใจเรื่องระบบทางเทคโนโลยีและการวิเคราะห์ระบบ ม.1 ได้เป็นอย่างดี!';
+      } else if (Object.keys(state.quizAnswers).length === QUIZ_QUESTIONS.length) {
+        msg.className = 'status-banner status-warn';
+        msg.textContent = '👍 ทำได้ดีมาก! ลองกลับไปทบทวนข้อที่ยังพลาดในบทที่ 1–3 เพื่อเก็บคะแนนเต็มได้เลย';
+      } else {
+        msg.className = 'status-banner status-ok';
+        msg.textContent = '📝 ทำกิจกรรมและแบบทดสอบให้ครบทั้ง 4 บทเพื่อสรุปผลการเรียนรู้ที่นี่ครับ';
+      }
+    }
+
+    /* ===================== INIT ===================== */
+    applyPreferences();
+    renderSystemLab();
+    renderSortGame();
+    markDeviceTried('fan');
+    renderSimDevice(true);
+    initScenario(0);
+    renderQuiz();
+    goSection(state.activeSection || 'sec-system');
+    updateProgressUI();
+  </script>
+</body>
+</html>
